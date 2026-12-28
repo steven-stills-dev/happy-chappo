@@ -9,8 +9,8 @@ https://happychappo.com. It starts as one page (28 December 2026) and grows from
 - The look is the comeback Reel in `../tiger-studio`: the Desert theme (`engine/themes.ts`) and the Bonny Chappo font. `chappo.svg` is
   `designs/chappo.svg` from there with its navy ink changed to the Desert ink. The horizon
   is 54% down the page and everyone stands 30% of the way from it to the bottom.
-- The animation is the studio's own engine drawing live, on a loop of just under half a minute. The scene is `../tiger-studio/videos/website/scene.ts`: the tiger
-  ride, then Chappo waits ten seconds and the tiger tackles him off to the left. `stage.ts` plays it. After changing either, run `./build.sh` and commit
+- The animation is the studio's own engine drawing live, on a loop of about twenty seconds. The scene is `../tiger-studio/videos/website/scene.ts`: the tiger
+  ride, then Chappo waits five seconds and the tiger tackles him off to the left. `stage.ts` plays it. After changing either, run `./build.sh` and commit
   `site/stage.js`, never editing that file by hand. Anyone who has asked for less motion gets the still `chappo.svg`.
 - Every word on the page comes from Steven. Ask, never write copy for them.
 - Personal repo: account `steven-stills-dev` (global CLAUDE.md section 0). Confirm every commit message with Steven; no AI attribution.
