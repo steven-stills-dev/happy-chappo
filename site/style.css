@@ -10,8 +10,11 @@ body { background: var(--floor); color: var(--ink); font-family: "Bonny Chappo",
 main { --u: min(100vw / 620, 100svh / 1150); --feet: 67.8svh; position: relative; height: 100svh; overflow: clip; text-align: center; }
 main::before { content: ""; position: absolute; inset: 0 0 auto; height: 54svh; background: var(--sky); border-bottom: 3px solid var(--ink); }
 
-h1 { position: absolute; inset: auto 0 calc(100svh - var(--feet) + 330 * var(--u)); font-size: min(21vw, 18svh); font-weight: 400; line-height: 0.86; }
+/* Just above the tiger's head when it rears up. */
+header { position: absolute; inset: auto 0 calc(100svh - var(--feet) + 370 * var(--u)); padding: 0 16px; }
+h1 { font-size: min(21vw, 13svh); font-weight: 400; line-height: 0.86; }
 h1 span { display: block; }
+header p { margin-top: 0.35em; font-size: clamp(14px, min(4.4vw, 2.8svh), 28px); line-height: 1.2; text-wrap: balance; }
 
 /* In front of the name, so Chappo falls past it. It never gets in the way of the link. */
 .stage { position: absolute; z-index: 1; left: 50%; top: calc(var(--feet) - 1200 * var(--u)); width: calc(1080 * var(--u)); height: calc(1920 * var(--u)); transform: translateX(-50%); pointer-events: none; }
