@@ -6,26 +6,21 @@
 
 body { background: var(--floor); color: var(--ink); font-family: "Bonny Chappo", system-ui, sans-serif; }
 
-main {
-  --chappo: min(92vw, 62svh);
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: 1.8fr auto 1fr;
-  justify-items: center;
-  text-align: center;
-}
+/* --u is one pixel of the animation, --feet is the ground it stands on, 30% of the way down from the horizon. */
+main { --u: min(100vw / 620, 100svh / 1150); --feet: 67.8svh; position: relative; height: 100svh; overflow: clip; text-align: center; }
+main::before { content: ""; position: absolute; inset: 0 0 auto; height: 54svh; background: var(--sky); border-bottom: 3px solid var(--ink); }
 
-/* The sky fills the rows of the name and Chappo, and stops behind his legs. */
-main::before { content: ""; grid-area: 1 / 1 / 3 / 2; justify-self: stretch; margin-bottom: calc(var(--chappo) * 0.2); background: var(--sky); border-bottom: 3px solid var(--ink); }
-
-main > * { grid-column: 1; position: relative; }
-
-h1 { grid-row: 1; align-self: end; padding-top: 24px; font-size: min(21vw, 19svh); font-weight: 400; line-height: 0.86; }
+h1 { position: absolute; inset: auto 0 calc(100svh - var(--feet) + 330 * var(--u)); font-size: min(21vw, 18svh); font-weight: 400; line-height: 0.86; }
 h1 span { display: block; }
 
-img { grid-row: 2; width: var(--chappo); height: auto; }
+/* In front of the name, so Chappo falls past it. It never gets in the way of the link. */
+.stage { position: absolute; z-index: 1; left: 50%; top: calc(var(--feet) - 1200 * var(--u)); width: calc(1080 * var(--u)); height: calc(1920 * var(--u)); transform: translateX(-50%); pointer-events: none; }
+.stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* The still drawing is for anyone who has asked for less motion, or has no scripts. */
+.stage img { position: absolute; left: 50%; top: calc(951 * var(--u)); width: calc(377 * var(--u)); transform: translateX(-50%); }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) { .stage img { display: none; } }
 
-a { grid-row: 3; align-self: start; margin: 8px 16px 32px; padding: 12px; color: inherit; font-size: clamp(24px, 6vw, 40px); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+a { position: absolute; left: 50%; top: calc(var(--feet) + 50 * var(--u)); transform: translateX(-50%); padding: 12px; color: inherit; font-size: clamp(24px, 6vw, 40px); white-space: nowrap; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 a:hover { text-decoration-thickness: 6px; }
 a:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; }
 
