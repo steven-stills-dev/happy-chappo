@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # Cloudflare keeps files for hours, so each deploy gives them a new address
+      - run: sed -i -E "s/(stage\.js|style\.css)\"/\1?v=${GITHUB_SHA::7}\"/" site/index.html
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: site
