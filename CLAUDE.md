@@ -1,10 +1,11 @@
 # happy-chappo
 
-Website for Happy Chappo, Steven's illustration brand: illustration, things for sale and animations. The address will be
-happychappo.com. It starts as one page (28 December 2026) and grows from there.
+Website for Happy Chappo, Steven's illustration brand: illustration, things for sale and animations. It is served at
+https://happychappo.com. It starts as one page (28 December 2026) and grows from there.
 
 - Plain HTML and CSS in `site/`, plus one built file, `site/stage.js`. Only `site/` is published, by `.github/workflows/deploy.yml` on push to `main`
   (GitHub Pages, source set to GitHub Actions). Same setup as `../becky-makes-stuff`, whose `CLAUDE.md` has the Cloudflare settings.
+- The domain renews on 28 December each year, in the Cloudflare account opened with Google sign-in. Its records stay Proxied, because the padlock comes from Cloudflare.
 - The look is the comeback Reel in `../tiger-studio`: the Desert theme (`engine/themes.ts`) and the Bonny Chappo font. `chappo.svg` is
   `designs/chappo.svg` from there with its navy ink changed to the Desert ink. The horizon
   is 54% down the page and everyone stands 30% of the way from it to the bottom.
